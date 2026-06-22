@@ -1,0 +1,95 @@
+---
+title: "Earnings-Intelligence Platform"
+description: "End-to-end LLM system that turns earnings press releases and live calls into analyst-ready reports, using multi-provider orchestration, a templated prompt system that scales across hundreds of companies, and real-time call transcription with summarization."
+date: "2026-02-20"
+tags: ["Python", "Multi-LLM", "Claude", "OpenAI", "Gemini", "Speech-to-Text", "Real-time", "Financial Analysis"]
+metrics:
+  - label: "LLM Providers"
+    value: "Claude · OpenAI · Gemini"
+  - label: "Coverage"
+    value: "Hundreds of companies"
+  - label: "Latency"
+    value: "Real-time"
+---
+
+## The Challenge
+
+On earnings nights, analysts are flooded: press releases drop within seconds of each other, live calls run in parallel, and the desk needs the numbers and the narrative *immediately*. Doing this by hand doesn't scale:
+
+- **Press releases** arrive in inconsistent formats and have to be read, parsed, and compared against consensus under time pressure.
+- **Live calls** demand someone listening end-to-end and writing up takeaways while the call is still going.
+- **Coverage** spans hundreds of companies across many industries, each with its own metrics, KPIs, and quirks.
+- **Consistency** matters: every report needs the same structure so the desk can act on it fast.
+
+The goal was a system that produces analyst-ready output in real time, reliably, across the whole coverage universe.
+
+## Solution Architecture
+
+I built an **end-to-end earnings-intelligence platform** with two complementary pipelines: a press-release-to-report pipeline and a live-call pipeline, sharing a common LLM and configuration layer.
+
+### 1. Multi-Provider LLM Layer
+
+A single abstraction sits in front of **Claude, OpenAI, and Gemini**, switchable by configuration. Prompts and parsing logic are written once and stay provider-agnostic, so the platform can move to whichever model is best (or cheapest, or fastest) for a task without rewrites.
+
+### 2. Templated, Industry-Aware Prompts
+
+Rather than hand-coding logic per company, the platform is driven by a **templated prompt system** keyed on industry. Onboarding a new company is a configuration change, not a code change — which is what lets coverage scale to hundreds of names.
+
+### 3. Consensus-vs-Actual Analysis
+
+Extracted actuals are compared against consensus to produce directional **beat / miss** signals with configurable, per-metric thresholds, plus guidance changes — the things the desk reacts to first.
+
+### 4. Live-Call Pipeline
+
+For earnings calls, audio is transcribed with **speech-to-text** and summarized by an LLM in near real time, delivering rolling summaries and guidance alerts to the desk within seconds of management commentary — then a clean written summary at the end.
+
+## Implementation Details
+
+### Provider-Agnostic Orchestration
+
+```python
+# Illustrative — provider-agnostic interface
+class LLMClient:
+    def __init__(self, provider: str):
+        self.provider = provider  # "claude" | "openai" | "gemini"
+
+    def complete(self, system: str, prompt: str) -> str:
+        # Routed to the configured provider; prompts stay identical
+        ...
+
+def analyze_release(text: str, company: Company) -> Report:
+    prompt = render_template(company.industry, text)   # industry-aware
+    raw = llm.complete(SYSTEM, prompt)
+    metrics = parse_structured(raw)                     # robust parsing
+    return build_report(metrics, consensus_for(company))
+```
+
+### Design Principles
+
+- **Configuration over code.** Industry templates and per-company config mean new coverage ships without touching the engine.
+- **Robust structured output.** LLM responses are parsed defensively, with fallbacks, so a malformed response never breaks a report on a live earnings night.
+- **Graceful degradation.** External dependencies (data feeds, audio sources, model APIs) can fail; the pipeline is built to degrade rather than crash.
+
+## Results & Impact
+
+- **Real-time turnaround.** Reports and call summaries land while the information still has trading value, instead of hours later.
+- **Whole-universe coverage.** A templated, config-driven design scales across hundreds of companies without bespoke code per name.
+- **Consistent output.** Every report follows the same structure, so the desk reads it the same way every time.
+- **Model flexibility.** Provider abstraction means model choice is a config decision, not an engineering project.
+
+## Technical Stack
+
+- **Language:** Python
+- **AI / LLM:** Claude, OpenAI, Gemini (provider-agnostic layer); prompt engineering; structured output parsing
+- **Speech-to-Text:** real-time transcription for live calls
+- **Delivery:** HTML report generation, plus real-time desk alerts
+- **Config:** industry-keyed prompt templates and per-company definitions
+
+## Key Takeaways
+
+✅ **A provider-agnostic LLM layer** future-proofs against a fast-moving model landscape
+✅ **Configuration-driven prompts** are what make coverage scale without code sprawl
+✅ **Defensive parsing** is non-negotiable when the system runs live under time pressure
+✅ **Real-time matters** — in capital markets, an analyst-ready report an hour late is worth far less
+
+This platform replaced a manual, time-boxed scramble with a system that turns raw earnings information into structured, analyst-ready output in real time, across the desk's entire coverage universe.

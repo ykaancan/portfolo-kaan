@@ -1,50 +1,54 @@
 @import "tailwindcss";
 
 :root {
-  /* Light theme colors */
+  /* Light theme — clean paper with emerald accent */
   --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
+  --foreground: 220 30% 8%;
+  --card: 210 20% 99%;
+  --card-foreground: 220 30% 8%;
   --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 174 72% 35%;
+  --popover-foreground: 220 30% 8%;
+  --primary: 160 84% 34%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 174 50% 88%;
-  --accent-foreground: 222.2 47.4% 11.2%;
-  --destructive: 0 84.2% 60.2%;
+  --secondary: 210 30% 96%;
+  --secondary-foreground: 220 30% 12%;
+  --muted: 210 25% 95%;
+  --muted-foreground: 215 16% 40%;
+  --accent: 158 55% 90%;
+  --accent-foreground: 220 30% 12%;
+  --destructive: 0 72% 48%;
   --destructive-foreground: 0 0% 100%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 174 72% 35%;
+  --border: 214 22% 89%;
+  --input: 214 22% 89%;
+  --ring: 160 84% 34%;
   --radius: 0.5rem;
+
+  --grid-line: 214 22% 92%;
 }
 
 .dark {
-  /* Dark theme colors - emerald/teal accent with charcoal base */
-  --background: 222.2 84% 4.9%;
-  --foreground: 210 40% 98%;
-  --card: 222.2 84% 4.9%;
-  --card-foreground: 210 40% 98%;
-  --popover: 222.2 84% 4.9%;
-  --popover-foreground: 210 40% 98%;
-  --primary: 174 72% 45%;
-  --primary-foreground: 222.2 84% 4.9%;
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-  --accent: 174 50% 25%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 174 72% 45%;
+  /* Dark theme — data-desk: near-black charcoal, emerald P&L accent */
+  --background: 220 24% 5%;
+  --foreground: 210 20% 92%;
+  --card: 220 20% 8%;
+  --card-foreground: 210 20% 92%;
+  --popover: 220 22% 7%;
+  --popover-foreground: 210 20% 92%;
+  --primary: 156 80% 45%;
+  --primary-foreground: 220 24% 5%;
+  --secondary: 220 16% 13%;
+  --secondary-foreground: 210 20% 92%;
+  --muted: 220 14% 13%;
+  --muted-foreground: 215 16% 60%;
+  --accent: 158 45% 16%;
+  --accent-foreground: 156 80% 60%;
+  --destructive: 0 62% 45%;
+  --destructive-foreground: 210 20% 98%;
+  --border: 220 14% 15%;
+  --input: 220 14% 15%;
+  --ring: 156 80% 45%;
+
+  --grid-line: 220 14% 11%;
 }
 
 @theme inline {
@@ -68,12 +72,16 @@
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-mono-jb), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 * {
   border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -82,12 +90,66 @@ body {
   font-feature-settings: "rlig" 1, "calt" 1;
 }
 
-/* Code block styling */
+/* ---- Data-desk utilities ---- */
+
+/* Faint blueprint grid background */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, hsl(var(--grid-line)) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--grid-line)) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Monospace eyebrow / label */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Live blinking dot */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.live-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+/* Ticker tape marquee */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ticker 38s linear infinite;
+}
+.ticker-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Soft entrance */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Code block styling (MDX) */
 pre {
   padding: 1rem;
   border-radius: 0.5rem;
   overflow-x: auto;
   background: hsl(var(--muted)) !important;
+  border: 1px solid hsl(var(--border));
+  font-family: var(--font-mono);
 }
 
 pre code {
@@ -97,6 +159,7 @@ pre code {
 
 code {
   counter-reset: line;
+  font-family: var(--font-mono);
 }
 
 code[data-line-numbers] > [data-line]::before {

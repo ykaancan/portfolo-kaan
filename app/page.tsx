@@ -2,194 +2,192 @@ import Link from 'next/link';
 import { Container } from '@/components/container';
 import ExperienceSection from '@/components/experience-section';
 
+const ARROW = (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+  </svg>
+);
+
+const tickerItems = [
+  'Python', 'Claude', 'OpenAI', 'Gemini', 'RAG', 'pgvector', 'ChromaDB', 'FastAPI',
+  'Spring Boot', 'PostgreSQL', 'Bloomberg API', 'AWS', 'Docker', 'Next.js', 'NATS', 'Deepgram',
+];
+
+const stack = [
+  { group: 'Languages', items: ['Python', 'Java', 'TypeScript', 'SQL'] },
+  { group: 'AI / LLM', items: ['Claude · OpenAI · Gemini', 'RAG (pgvector, ChromaDB)', 'Prompt engineering', 'Model evaluation'] },
+  { group: 'Backend & Data', items: ['FastAPI', 'Spring Boot', 'PostgreSQL', 'NATS / SQS'] },
+  { group: 'Markets & Infra', items: ['Bloomberg API', 'AWS (S3, SQS, RDS)', 'Docker', 'React / Next.js'] },
+];
+
+const featured = [
+  {
+    slug: 'earnings-platform',
+    tag: 'FLAGSHIP',
+    title: 'Earnings-Intelligence Platform',
+    description:
+      'End-to-end LLM system that turns earnings press releases and live calls into analyst-ready reports. '
+      + 'Multi-provider orchestration, a templated prompt system scaling across hundreds of companies, and real-time call transcription with summarization.',
+    metrics: ['Multi-LLM', 'Real-time', 'Python'],
+  },
+  {
+    slug: 'merger-agreement-analyzer',
+    tag: 'AI / RAG',
+    title: 'Merger Agreement Analyzer',
+    description:
+      'LLM-powered analyzer for SEC merger filings that answers a standardized set of deal-risk questions, '
+      + 'using retrieval-augmented generation for long documents and robust structured-output handling.',
+    metrics: ['RAG', 'SEC filings', 'Desktop app'],
+  },
+];
+
 export default function Home() {
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative py-20 md:py-32 overflow-hidden">
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-background" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)] opacity-20" />
+      {/* ---------------- HERO ---------------- */}
+      <section className="relative overflow-hidden border-b border-border">
+        <div className="absolute inset-0 bg-grid opacity-60" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_50%_-10%,hsl(var(--primary)/0.16),transparent_70%)]" />
 
-        <Container className="relative">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-sm font-medium mb-6">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+        <Container className="relative py-24 md:py-32">
+          <div className="max-w-3xl animate-rise">
+            {/* status bar */}
+            <div className="inline-flex items-center gap-3 rounded-md border border-border bg-card/60 px-3 py-1.5 backdrop-blur">
+              <span className="flex items-center gap-2 mono-label !text-primary">
+                <span className="h-2 w-2 rounded-full bg-primary live-dot" />
+                Open to opportunities
               </span>
-              Open to opportunities
+              <span className="h-3 w-px bg-border" />
+              <span className="mono-label">Ankara, TR · Remote</span>
             </div>
 
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground mb-6">
+            <h1 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.05]">
               Quantitative Developer specializing in{' '}
               <span className="text-primary">AI-Powered Financial Systems</span> and{' '}
               <span className="text-primary">Trading Infrastructure</span>
             </h1>
 
-            <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-              Architecting and optimizing AI-powered financial analysis systems for quantitative
-              trading strategies, with focus on merger arbitrage and special situations portfolios.
-              Experienced with LLM integration, real-time market data systems, and automated
-              analysis tools.
+            <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl">
+              Architecting AI-powered financial analysis systems for quantitative trading strategies,
+              with a focus on merger arbitrage and special situations. I build LLM orchestration,
+              real-time market-data systems, and automated research tooling that run in production every day.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Link
                 href="/projects"
-                className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
               >
-                View Projects
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="ml-2"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
+                View Projects {ARROW}
               </Link>
               <a
-                href="https://drive.google.com/uc?export=download&id=1pa8zFl_a--aCrNEDe62ZLfWlGvn-EpEz"
-                className="inline-flex items-center justify-center rounded-lg border border-border bg-transparent px-6 py-3 text-sm font-semibold text-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+                href="/Kaan_Can_Yildirim_CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-6 py-3 text-sm font-semibold text-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="mr-2"
-                >
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" x2="12" y1="15" y2="3" />
-                </svg>
                 Download CV
               </a>
             </div>
+
+            {/* mono spec strip */}
+            <dl className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-lg border border-border bg-border">
+              {[
+                ['Focus', 'Capital-markets AI'],
+                ['Core', 'Python · LLMs'],
+                ['Markets', 'Merger arb'],
+                ['Experience', '4.5 years'],
+              ].map(([k, v]) => (
+                <div key={k} className="bg-card px-4 py-3">
+                  <dt className="mono-label">{k}</dt>
+                  <dd className="mt-1 text-sm font-medium text-foreground">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </Container>
       </section>
 
-      {/* Tech Stack Section */}
-      <section className="py-16 border-t border-border">
+      {/* ---------------- TICKER ---------------- */}
+      <div className="border-b border-border bg-card/40 py-3 ticker-mask">
+        <div className="ticker-track">
+          {[...tickerItems, ...tickerItems].map((t, i) => (
+            <span key={i} className="mx-5 inline-flex items-center gap-2 font-mono text-sm text-muted-foreground">
+              <span className="text-primary">▸</span>
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* ---------------- CORE STACK ---------------- */}
+      <section className="py-20 border-b border-border">
         <Container>
-          <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-8 text-center">
-            Core Technologies
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            {[
-              { name: 'Java 21', category: 'Language' },
-              { name: 'Spring Boot 3.x', category: 'Framework' },
-              { name: 'PostgreSQL', category: 'Database' },
-              { name: 'AWS', category: 'Cloud' },
-              { name: 'Spring AI', category: 'AI/ML' },
-              { name: 'Vector DB', category: 'Search' },
-              { name: 'Docker', category: 'DevOps' },
-              { name: 'LLM Integration', category: 'AI/ML' },
-            ].map(tech => (
-              <div
-                key={tech.name}
-                className="flex flex-col items-center p-4 rounded-lg border border-border bg-card hover:border-primary/50 transition-colors"
-              >
-                <span className="font-semibold text-foreground text-sm">{tech.name}</span>
-                <span className="text-xs text-muted-foreground mt-1">{tech.category}</span>
+          <div className="mb-10">
+            <p className="mono-label">// core stack</p>
+            <h2 className="mt-2 text-2xl md:text-3xl font-bold text-foreground">The tools I build with</h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {stack.map(col => (
+              <div key={col.group} className="rounded-lg border border-border bg-card p-5 hover:border-primary/40 transition-colors">
+                <h3 className="font-mono text-xs uppercase tracking-widest text-primary mb-4">{col.group}</h3>
+                <ul className="space-y-2.5">
+                  {col.items.map(item => (
+                    <li key={item} className="flex items-start gap-2 text-sm text-foreground/90">
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary/70" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* Featured Projects Preview */}
-      <section className="py-20">
+      {/* ---------------- FEATURED PROJECTS ---------------- */}
+      <section className="py-20 border-b border-border">
         <Container>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-4">Featured Projects</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Detailed case studies of production systems with real metrics and technical insights
-            </p>
+          <div className="mb-10 flex items-end justify-between gap-4">
+            <div>
+              <p className="mono-label">// featured work</p>
+              <h2 className="mt-2 text-2xl md:text-3xl font-bold text-foreground">Production systems</h2>
+            </div>
+            <Link href="/projects" className="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+              All projects {ARROW}
+            </Link>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
-            {[
-              {
-                title: 'AI-Powered Financial Document Classification',
-                description:
-                  'Two-stage AI classification system with 83% precision. Reduced processing time from 600s to 60s using vLLM and Chain-of-Thought reasoning.',
-                metrics: ['83% precision', '10x faster', '4x RTX 5090'],
-                slug: 'ai-financial-classification',
-              },
-              {
-                title: 'Multi-Source File Import Infrastructure',
-                description:
-                  'Unified async pipeline supporting S3, SFTP, and local sources. Zero data loss through transaction management.',
-                metrics: ['3 sources unified', 'Async processing', 'Zero data loss'],
-                slug: 'multi-source-import',
-              },
-            ].map(project => (
+          <div className="grid md:grid-cols-2 gap-5">
+            {featured.map(p => (
               <Link
-                key={project.slug}
-                href={`/projects/${project.slug}`}
-                className="group p-6 rounded-lg border border-border bg-card hover:border-primary/50 transition-all hover:shadow-lg"
+                key={p.slug}
+                href={`/projects/${p.slug}`}
+                className="group relative flex flex-col rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/50 hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.3)]"
               >
-                <h3 className="text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">
-                  {project.title}
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[0.65rem] tracking-widest text-primary">{p.tag}</span>
+                  <span className="text-muted-foreground transition-transform group-hover:translate-x-1">{ARROW}</span>
+                </div>
+                <h3 className="mt-4 text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
+                  {p.title}
                 </h3>
-                <p className="text-muted-foreground mb-4 leading-relaxed">{project.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {project.metrics.map(metric => (
-                    <span
-                      key={metric}
-                      className="text-xs px-2 py-1 rounded-md bg-primary/10 text-primary font-medium"
-                    >
-                      {metric}
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed flex-1">{p.description}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {p.metrics.map(m => (
+                    <span key={m} className="rounded-md border border-primary/20 bg-primary/10 px-2 py-1 font-mono text-[0.7rem] text-primary">
+                      {m}
                     </span>
                   ))}
                 </div>
               </Link>
             ))}
           </div>
-
-          <div className="text-center">
-            <Link
-              href="/projects"
-              className="inline-flex items-center text-primary hover:underline font-medium"
-            >
-              View all projects
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="ml-1"
-              >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </Link>
-          </div>
         </Container>
       </section>
 
-      {/* Professional Experience Section */}
-      <section className="border-t border-border">
+      {/* ---------------- EXPERIENCE ---------------- */}
+      <section>
         <Container>
           <ExperienceSection featured={true} showTimeline={true} showViewAll={true} />
         </Container>

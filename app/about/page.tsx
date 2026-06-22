@@ -2,49 +2,46 @@ import { Container } from '@/components/container';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About - Kaan Can Yıldırım',
+  title: 'About — Kaan Can Yıldırım',
   description:
-    'Senior Backend Developer with expertise in Java/Spring Boot, AI systems, and distributed architectures. Learn about my technical skills, experience, and approach to software engineering.',
+    'Quantitative Developer building AI-powered financial systems for capital markets: LLM orchestration, RAG, real-time market data, and distributed backend infrastructure.',
 };
 
 const skills = {
-  Backend: [
-    { name: 'Java 21', level: 'expert' },
-    { name: 'Spring Boot 3.x', level: 'expert' },
-    { name: 'Spring AI', level: 'expert' },
-    { name: 'Hibernate/JPA', level: 'expert' },
-    { name: 'Spring Security', level: 'advanced' },
-    { name: 'Spring WebFlux', level: 'advanced' },
-  ],
-  'AI/ML': [
-    { name: 'LLM Integration', level: 'expert' },
-    { name: 'Vector Databases', level: 'expert' },
+  'AI / LLM': [
+    { name: 'Claude · OpenAI · Gemini', level: 'expert' },
     { name: 'Prompt Engineering', level: 'expert' },
+    { name: 'RAG (pgvector, ChromaDB)', level: 'expert' },
     { name: 'Model Evaluation', level: 'advanced' },
-    { name: 'vLLM/Ollama', level: 'advanced' },
-    { name: 'OpenAI API', level: 'advanced' },
+    { name: 'Speech-to-Text', level: 'advanced' },
+    { name: 'MCP', level: 'advanced' },
   ],
-  Databases: [
-    { name: 'PostgreSQL', level: 'expert' },
-    { name: 'pgvector', level: 'expert' },
-    { name: 'Spring Data JPA', level: 'expert' },
-    { name: 'Query Optimization', level: 'advanced' },
-    { name: 'Database Design', level: 'expert' },
+  Languages: [
+    { name: 'Python', level: 'expert' },
+    { name: 'Java', level: 'expert' },
+    { name: 'TypeScript', level: 'advanced' },
+    { name: 'SQL', level: 'expert' },
   ],
-  'Cloud/DevOps': [
+  'Backend & Data': [
+    { name: 'FastAPI', level: 'advanced' },
+    { name: 'Spring Boot', level: 'expert' },
+    { name: 'PostgreSQL / pgvector', level: 'expert' },
+    { name: 'NATS / SQS', level: 'advanced' },
+    { name: 'Elasticsearch', level: 'intermediate' },
+  ],
+  'Markets & Infra': [
+    { name: 'Bloomberg API', level: 'advanced' },
     { name: 'AWS (S3, SQS, RDS)', level: 'advanced' },
     { name: 'Docker', level: 'advanced' },
-    { name: 'Linux/systemd', level: 'advanced' },
+    { name: 'React / Next.js', level: 'advanced' },
     { name: 'Git', level: 'expert' },
-    { name: 'CI/CD', level: 'intermediate' },
   ],
-  'Best Practices': [
-    { name: 'SOLID Principles', level: 'expert' },
+  Practices: [
+    { name: 'Domain-Driven Design', level: 'expert' },
+    { name: 'Event-Driven Architecture', level: 'advanced' },
+    { name: 'Idempotent Pipelines', level: 'advanced' },
+    { name: 'Testcontainers', level: 'advanced' },
     { name: 'Clean Code', level: 'expert' },
-    { name: 'TDD', level: 'advanced' },
-    { name: 'Design Patterns', level: 'expert' },
-    { name: 'Exception Handling', level: 'expert' },
-    { name: 'Code Review', level: 'expert' },
   ],
 };
 
@@ -64,35 +61,32 @@ export default function AboutPage() {
             <h2 className="text-2xl font-semibold text-foreground mb-6">Professional Summary</h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                I'm a <strong className="text-foreground">Senior Backend Developer</strong>{' '}
-                specializing in building{' '}
-                <strong className="text-foreground">production-grade AI systems</strong> and{' '}
-                <strong className="text-foreground">distributed architectures</strong>. My work
-                focuses on the intersection of traditional backend engineering and modern AI/ML
-                systems.
+                I'm a <strong className="text-foreground">Quantitative Developer</strong> building{' '}
+                <strong className="text-foreground">production-grade AI systems</strong> for{' '}
+                <strong className="text-foreground">capital markets</strong>. My work sits at the
+                intersection of LLM engineering and real-time financial infrastructure.
               </p>
               <p>
-                Over the past few years, I've built systems that process financial documents using
-                Large Language Models, implemented semantic search with vector databases, and
-                designed distributed file processing pipelines handling thousands of files daily. I
-                believe in writing code that is{' '}
+                Over the past 4.5 years I've built systems that parse earnings and filings with large
+                language models, semantic search over vector databases, real-time market-data
+                pipelines, and automated research and trading-desk tooling that runs in production
+                every day. I care about code that is{' '}
                 <strong className="text-foreground">maintainable, testable, and performant</strong>.
               </p>
               <p>
                 My approach to software engineering is grounded in{' '}
                 <strong className="text-foreground">pragmatism</strong>. I don't chase trends or
-                over-engineer solutions. Instead, I focus on understanding the problem deeply,
-                choosing the right tools, and delivering systems that actually work in production.
-                I'm particularly passionate about proper exception handling, transaction management,
-                and building systems that degrade gracefully when things go wrong.
+                over-engineer solutions. I focus on understanding the problem deeply, choosing the
+                right tools, and delivering systems that actually work in production. I care a lot
+                about proper exception handling, transaction management, and building systems that
+                degrade gracefully when things go wrong.
               </p>
               <p>
-                When it comes to AI integration, I take a{' '}
+                When it comes to AI, I take a{' '}
                 <strong className="text-foreground">systematic, metrics-driven approach</strong>. I
-                don't believe in "AI magic" - I believe in benchmarking multiple models, measuring
-                precision and recall, and making data-driven decisions. My AI classification system
-                didn't achieve 83% precision by luck - it got there through careful prompt
-                engineering, two-stage verification, and systematic evaluation.
+                don't believe in "AI magic". I benchmark multiple models against human-labeled ground
+                truth, measure precision and recall, and make data-driven decisions instead of
+                chasing hype.
               </p>
             </div>
           </section>

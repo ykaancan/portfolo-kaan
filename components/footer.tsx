@@ -11,8 +11,8 @@ export function Footer() {
           <div className="space-y-3">
             <h3 className="text-lg font-semibold text-foreground">Kaan Can Yıldırım</h3>
             <p className="text-sm text-muted-foreground max-w-xs">
-              Senior Backend Developer specializing in Java/Spring Boot and AI systems. Building
-              scalable solutions for complex problems.
+              Quantitative Developer building AI-powered financial systems and trading
+              infrastructure for capital markets.
             </p>
           </div>
 
