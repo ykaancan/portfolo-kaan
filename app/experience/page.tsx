@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Professional Experience | Kaan Can Yıldırım',
   description:
-    '3+ years of experience building scalable backend systems, AI-powered applications, and full-stack solutions across fintech, retail, and enterprise domains.',
+    '4+ years of experience building scalable backend systems, AI-powered applications, and full-stack solutions across fintech, retail, and enterprise domains.',
 };
 
 export default function ExperiencePage() {
@@ -28,7 +28,7 @@ export default function ExperiencePage() {
           {/* Stats Overview */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
             <div className="p-6 rounded-lg border border-border bg-card text-center">
-              <div className="text-3xl font-bold text-primary mb-1">3+</div>
+              <div className="text-3xl font-bold text-primary mb-1">4+</div>
               <div className="text-sm text-muted-foreground">Years Experience</div>
             </div>
             <div className="p-6 rounded-lg border border-border bg-card text-center">
@@ -57,7 +57,9 @@ export default function ExperiencePage() {
               Download my full resume to learn more about my experience and skills.
             </p>
             <a
-              href="https://drive.google.com/uc?export=download&id=1pa8zFl_a--aCrNEDe62ZLfWlGvn-EpEz"
+              href="/Kaan_Can_Yildirim_CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
             >
               <svg

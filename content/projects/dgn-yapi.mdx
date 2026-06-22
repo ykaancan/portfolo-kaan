@@ -1,0 +1,64 @@
+---
+title: "DGN Yapı — Real-Estate Website"
+description: "Multilingual (TR/EN) marketing website for a real-estate developer: project showcases with 3D renders, floor plans and construction galleries, an interactive map, and a contact/inquiry flow. Built with Next.js and deployed on Vercel."
+date: "2026-03-05"
+tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "i18n", "Vercel"]
+metrics:
+  - label: "Languages"
+    value: "Turkish · English"
+  - label: "Framework"
+    value: "Next.js 16"
+  - label: "Hosting"
+    value: "Vercel"
+---
+
+## The Challenge
+
+A real-estate developer needed a modern, fast marketing site to showcase its residential projects to both local and international buyers. The site had to:
+
+- Present multiple projects (active and completed) with rich media — renders, floor plans, and construction galleries.
+- Work in **Turkish and English** with proper localized routing and SEO.
+- Feel premium and smooth, with motion that supports rather than distracts.
+- Capture sales inquiries reliably.
+
+## Solution Architecture
+
+I built the site with the **Next.js App Router** and **TypeScript**, styled with **Tailwind CSS**, and animated with **Framer Motion**.
+
+### Internationalization
+
+- Locale-prefixed routing (`/tr`, `/en`) with per-locale dictionaries and localized SEO metadata, plus a language switcher.
+
+### Project Showcases
+
+- Per-project pages with hero renders, 3D walkthrough video, multiple floor-plan variants (1+1, 2+1, 3+1), construction-progress galleries, and an embedded interactive map.
+- A featured-project spotlight and a projects carousel on the landing page.
+
+### Performance & Delivery
+
+- Heavy media (100+ images, video) handled with Next.js image optimization and careful loading.
+- Contact/inquiry form wired to transactional email.
+- Deployed on **Vercel** with analytics and speed insights.
+
+## Results & Impact
+
+- A polished, **bilingual** showcase that presents the developer's portfolio to both Turkish and international audiences.
+- Smooth, modern feel via tasteful Framer Motion animations, without sacrificing load performance.
+- Simple, reliable inquiry capture feeding the sales process.
+
+## Technical Stack
+
+- **Framework:** Next.js (App Router), TypeScript
+- **Styling / Motion:** Tailwind CSS, Framer Motion
+- **i18n:** locale-prefixed routing + per-locale dictionaries
+- **Email:** transactional email for inquiries
+- **Hosting:** Vercel (analytics + speed insights)
+
+## Key Takeaways
+
+✅ **i18n is routing + content + SEO**, not just translated strings
+✅ **Media-heavy marketing sites** live or die on image optimization and loading strategy
+✅ **Motion should support the content** — subtle reveals and parallax, never noise
+✅ A **fast, bilingual** site widens the audience for a local developer to international buyers
+
+A modern, multilingual real-estate marketing site delivered end to end on Next.js and Vercel.

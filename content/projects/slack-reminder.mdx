@@ -1,0 +1,61 @@
+---
+title: "Trading-Desk Slack Automation Bot"
+description: "Event-driven Slack bot for a trading desk: natural-language recurring reminders with snooze/dismiss, plus an email-to-Slack watcher that summarizes inbound alerts with an LLM and reads them aloud via text-to-speech."
+date: "2026-01-20"
+tags: ["TypeScript", "Slack Bolt", "SQLite", "node-cron", "Claude", "Automation"]
+metrics:
+  - label: "Mode"
+    value: "Socket Mode (no public endpoint)"
+  - label: "State"
+    value: "SQLite ledger"
+  - label: "Runtime"
+    value: "Always-on"
+---
+
+## The Challenge
+
+A trading desk runs on a stream of time-sensitive nudges: recurring reminders, ad-hoc "ping me in 20 minutes", and a flood of inbound email alerts. Calendar reminders and manual follow-ups didn't keep up, and important items slipped. The desk needed something that lived in Slack, fired reliably, and never double-fired.
+
+## Solution Architecture
+
+I built an **event-driven Slack bot** in **TypeScript** using Slack's Bolt framework in **Socket Mode**, so it needs no public endpoint and is resilient to restarts.
+
+### Reminder Engine
+
+- Natural-language commands (`/remindme 20m ...`, "tomorrow at 9:30") parsed into scheduled jobs.
+- **Recurring reminders** via cron-style scheduling, with interactive **snooze / dismiss** buttons.
+- A **SQLite ledger** tracks every reminder's state so a restart never loses or duplicates a fire (idempotent by design).
+
+### Email-to-Slack Watcher
+
+- A companion service polls a shared inbox, classifies inbound alerts against a watchlist, and uses an **LLM (Claude)** to produce a one-sentence summary.
+- Summaries are delivered to the desk and can be **read aloud via text-to-speech**, so traders hear what matters without watching the inbox.
+
+### Reliability
+
+- Process isolation between the reminder bot and the email watcher, so a crash in one never takes down the other.
+- Graceful shutdown (stop scheduler → close DB → unsubscribe) for clean restarts on a desktop runtime.
+
+## Results & Impact
+
+- **Reliable, idempotent reminders** replaced manual calendar nudges — no missed or duplicated alerts.
+- **Inbox triage** turned a flood of email alerts into short, spoken summaries the desk could act on immediately.
+- Runs **always-on** with no server to maintain (Socket Mode + local persistence).
+
+## Technical Stack
+
+- **Language:** TypeScript (Node.js)
+- **Slack:** Bolt framework, Socket Mode, interactive actions
+- **Scheduling:** node-cron + Luxon for time parsing
+- **State:** SQLite (ledger / idempotency)
+- **AI:** Claude for one-line alert summaries
+- **Integrations:** shared inbox polling, text-to-speech playback
+
+## Key Takeaways
+
+✅ **Socket Mode** removes the need for public endpoints — ideal for internal desk tooling
+✅ **An idempotency ledger** is what makes a scheduler trustworthy across restarts
+✅ **Process isolation** keeps a noisy side-feature from taking down the core bot
+✅ **A one-sentence LLM summary** is often the entire value — small model, big leverage
+
+A small, reliable automation that lives where the desk already works, turning reminders and inbox noise into timely, spoken, idempotent alerts.

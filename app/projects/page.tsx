@@ -5,8 +5,10 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Projects — Kaan Can Yıldırım',
   description:
-    'Case studies of production systems: LLM orchestration, retrieval-augmented generation, real-time market data, and distributed backend infrastructure.',
+    'Case studies of production systems: LLM orchestration, retrieval-augmented generation, real-time market data, full-stack fintech platforms, and distributed backend infrastructure.',
 };
+
+type Group = 'flagship' | 'client' | 'more';
 
 type Project = {
   title: string;
@@ -14,7 +16,7 @@ type Project = {
   description: string;
   tags: string[];
   metrics: { label: string; value: string }[];
-  featured: boolean;
+  group: Group;
 };
 
 const projects: Project[] = [
@@ -29,7 +31,7 @@ const projects: Project[] = [
       { label: 'Coverage', value: 'Hundreds' },
       { label: 'Latency', value: 'Real-time' },
     ],
-    featured: true,
+    group: 'flagship',
   },
   {
     title: 'Merger Agreement Analyzer',
@@ -42,7 +44,33 @@ const projects: Project[] = [
       { label: 'Per filing', value: '~2 min' },
       { label: 'Questions', value: '20+' },
     ],
-    featured: true,
+    group: 'flagship',
+  },
+  {
+    title: 'Hedge-Fund Admin & Investor Portal',
+    slug: 'fintech-admin-dashboard',
+    description:
+      'Full-stack fintech platform for a hedge-fund client: multi-role access, portfolio and transaction management, an investor self-service area, and an auditable withdrawal-approval workflow. Built and deployed end to end.',
+    tags: ['Spring Boot', 'React', 'PostgreSQL', 'JWT / RBAC'],
+    metrics: [
+      { label: 'Roles', value: 'Admin · PM · Investor' },
+      { label: 'Stack', value: 'Spring + React' },
+      { label: 'Status', value: 'Live' },
+    ],
+    group: 'client',
+  },
+  {
+    title: 'DGN Yapı — Real-Estate Website',
+    slug: 'dgn-yapi',
+    description:
+      'Multilingual (TR/EN) marketing site for a real-estate developer: project showcases with 3D renders, floor plans, construction galleries, an interactive map, and an inquiry flow.',
+    tags: ['Next.js', 'TypeScript', 'Tailwind', 'i18n'],
+    metrics: [
+      { label: 'Languages', value: 'TR · EN' },
+      { label: 'Framework', value: 'Next.js 16' },
+      { label: 'Hosting', value: 'Vercel' },
+    ],
+    group: 'client',
   },
   {
     title: 'Real-Time Price Alerts',
@@ -55,7 +83,20 @@ const projects: Project[] = [
       { label: 'Alert types', value: '5' },
       { label: 'App', value: 'Desktop' },
     ],
-    featured: false,
+    group: 'more',
+  },
+  {
+    title: 'Trading-Desk Slack Bot',
+    slug: 'slack-reminder',
+    description:
+      'Event-driven Slack automation for a trading desk: natural-language recurring reminders with snooze/dismiss, plus an email watcher that summarizes inbound alerts with an LLM.',
+    tags: ['TypeScript', 'Slack Bolt', 'SQLite', 'Claude'],
+    metrics: [
+      { label: 'Mode', value: 'Socket Mode' },
+      { label: 'State', value: 'Idempotent' },
+      { label: 'Runtime', value: 'Always-on' },
+    ],
+    group: 'more',
   },
   {
     title: 'Bloomberg Real-Time Data',
@@ -68,7 +109,7 @@ const projects: Project[] = [
       { label: 'Fetch', value: 'Real-time' },
       { label: 'Degradation', value: 'Graceful' },
     ],
-    featured: false,
+    group: 'more',
   },
   {
     title: 'Semantic Search (pgvector + MCP)',
@@ -81,7 +122,7 @@ const projects: Project[] = [
       { label: 'Search', value: 'Semantic' },
       { label: 'Index', value: 'Thousands' },
     ],
-    featured: false,
+    group: 'more',
   },
   {
     title: 'Multi-Source File Import',
@@ -94,20 +135,7 @@ const projects: Project[] = [
       { label: 'Data loss', value: 'Zero' },
       { label: 'Mode', value: 'Async' },
     ],
-    featured: false,
-  },
-  {
-    title: 'Entity Audit System',
-    slug: 'audit-system',
-    description:
-      'Enterprise audit system with custom commit metadata for comprehensive entity change tracking, including a UUID-to-Long key migration.',
-    tags: ['Java', 'Javers', 'PostgreSQL', 'Audit'],
-    metrics: [
-      { label: 'Tracking', value: 'Entity changes' },
-      { label: 'Migration', value: 'UUID→Long' },
-      { label: 'Metadata', value: 'Custom' },
-    ],
-    featured: false,
+    group: 'more',
   },
 ];
 
@@ -118,8 +146,9 @@ const ARROW = (
 );
 
 export default function ProjectsPage() {
-  const featured = projects.filter(p => p.featured);
-  const others = projects.filter(p => !p.featured);
+  const flagship = projects.filter(p => p.group === 'flagship');
+  const client = projects.filter(p => p.group === 'client');
+  const more = projects.filter(p => p.group === 'more');
 
   return (
     <div className="py-16">
@@ -129,24 +158,42 @@ export default function ProjectsPage() {
           <h1 className="mt-2 text-4xl md:text-5xl font-bold text-foreground">Projects</h1>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
             Production systems with real technical decisions and measurable impact — LLM orchestration,
-            retrieval-augmented generation, real-time market data, and distributed backend infrastructure.
+            retrieval-augmented generation, real-time market data, full-stack fintech platforms, and
+            distributed backend infrastructure.
           </p>
         </div>
 
-        <div className="mb-14">
-          <p className="mono-label mb-5">// flagship</p>
-          <div className="grid md:grid-cols-2 gap-5">
-            {featured.map(p => <ProjectCard key={p.slug} project={p} big />)}
-          </div>
-        </div>
+        <Section label="// flagship" cols="md:grid-cols-2">
+          {flagship.map(p => <ProjectCard key={p.slug} project={p} big />)}
+        </Section>
 
-        <div>
-          <p className="mono-label mb-5">// more work</p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {others.map(p => <ProjectCard key={p.slug} project={p} />)}
-          </div>
-        </div>
+        <Section label="// client & product work" cols="md:grid-cols-2">
+          {client.map(p => <ProjectCard key={p.slug} project={p} big />)}
+        </Section>
+
+        <Section label="// more work" cols="md:grid-cols-2 lg:grid-cols-3" last>
+          {more.map(p => <ProjectCard key={p.slug} project={p} />)}
+        </Section>
       </Container>
+    </div>
+  );
+}
+
+function Section({
+  label,
+  cols,
+  last,
+  children,
+}: {
+  label: string;
+  cols: string;
+  last?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={last ? '' : 'mb-14'}>
+      <p className="mono-label mb-5">{label}</p>
+      <div className={`grid ${cols} gap-5`}>{children}</div>
     </div>
   );
 }

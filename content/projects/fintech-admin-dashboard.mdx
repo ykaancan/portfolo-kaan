@@ -1,0 +1,65 @@
+---
+title: "Hedge-Fund Admin & Investor Portal"
+description: "Full-stack admin and investor portal for a hedge-fund client: multi-role access, portfolio and transaction management, an investor self-service area, and a withdrawal-approval workflow — built end to end and deployed to production."
+date: "2026-04-10"
+tags: ["Spring Boot", "React", "TypeScript", "PostgreSQL", "JWT / RBAC", "Docker", "Full-Stack"]
+metrics:
+  - label: "Roles"
+    value: "Admin · PM · Investor"
+  - label: "Stack"
+    value: "Spring Boot + React"
+  - label: "Status"
+    value: "Live in production"
+---
+
+## The Challenge
+
+A hedge-fund client needed to replace spreadsheets and manual processes with a single, secure platform where the team could manage portfolios and where investors could see their own holdings. The requirements spanned three very different audiences:
+
+- **Administrators** who manage the whole system, users, and configuration.
+- **Portfolio managers** who track assets, cash balances, transactions, and performance.
+- **Investors** who need a clean, read-only view of their own holdings and the ability to request withdrawals.
+
+That meant strict access control (no investor should ever see another investor's data), an auditable approval workflow for money movements, and a polished UI for non-technical users — all production-grade.
+
+## Solution Architecture
+
+I built the platform end to end: a **Spring Boot** backend with a **PostgreSQL** database and a **React + TypeScript** frontend, deployed to production with automated backups.
+
+### Backend
+
+- **Role-based access control** (super admin, portfolio manager, investor) enforced at the API layer, with per-investor row filtering so each investor only ever sees their own data.
+- **Portfolio & transaction model** covering assets, cash balances, and transaction history, with analytics (KPIs like win rate and profit factor).
+- **Withdrawal-request workflow** with an approval step and receipt uploads — a clear, auditable trail for money movements.
+- **JWT authentication** and a versioned, migration-driven schema.
+
+### Frontend
+
+- A modern **React + TypeScript (Vite)** SPA with role-aware routing: admins, PMs, and investors each see a tailored experience from the same app.
+- Dashboards with charts and KPIs, asset and transaction tables, and an investor "my holdings" self-service area.
+
+### Operations
+
+- Containerized with **Docker** (reverse proxy → frontend, backend, database) and deployed on a dedicated server with TLS, plus scheduled off-host backups.
+
+## Results & Impact
+
+- **Replaced manual spreadsheets** with a single secure source of truth for portfolios, transactions, and investor reporting.
+- **Self-service for investors** cut down on back-and-forth: holdings and statements are always available, and withdrawals follow a controlled approval flow.
+- **Shipped to production** end to end — design, backend, frontend, deployment, and backups — as a solo build.
+
+## Technical Stack
+
+- **Backend:** Java, Spring Boot, PostgreSQL, Flyway migrations, JWT
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, charting
+- **Infra:** Docker Compose, reverse proxy, TLS, automated backups
+- **Email:** transactional email for notifications and verification
+
+## Key Takeaways
+
+✅ **Role-based access control** has to be enforced server-side and row-scoped — never trusted to the UI
+✅ **Money-movement workflows** need an auditable approval trail, not a single button
+✅ **One app, three audiences** is a routing and authorization problem first, a UI problem second
+✅ **Owning the whole stack** — from schema to deployment — makes a small team move fast
+
+A complete, production fintech platform delivered solo: secure multi-role access, portfolio and transaction management, investor self-service, and an auditable withdrawal workflow.
